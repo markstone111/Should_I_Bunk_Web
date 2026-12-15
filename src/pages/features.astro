@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import WidgetExplorer from '@/components/features/WidgetExplorer';
+import { LIVING_ROADMAP, SHIPPED_FEATURES } from '@/data/pagesData';
+import { ArrowRight, Check, Download } from 'lucide-react';
+---
+
+<BaseLayout
+  title="Features & Roadmap — Should I Bunk?"
+  description="Explore Should I Bunk v2 capabilities: deterministic Tier-1 math, multi-slot timetable, What-If recovery simulator, interactive Android widgets, and upcoming Phase 5–6 milestones."
+  path="/features"
+>
+  <PageBanner
+    indexLabel="02 // FEATURES & ROADMAP"
+    badgeText="Phases 1–4 Shipped"
+    title="Zero-Failure Math, Multi-Slot Schedules & Native Widgets"
+    subtitle="Every component is engineered to run offline in milliseconds, stay under 20 MB, and protect your 75% criteria without ad clutter."
+    accentBg="bg-[#FACC15]"
+  />
+
+  {/* Interactive 4x2 & 2x2 Android Widget Explorer */}
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <WidgetExplorer client:load />
+  </section>
+
+  {/* Shipped Capabilities Matrix */}
+  <section class="neo-section-divider bg-[var(--bg-surface)] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+          PRODUCTION CAPABILITIES
+        </span>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          Built Across 4 Focused Milestones
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          SHIPPED_FEATURES.map((feat) => (
+            <div class="neo-card p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-[#3B82F6] dark:text-[#38BDF8]">
+                  {feat.code}
+                </span>
+                <span class={`neo-badge text-black ${feat.accent}`}>{feat.phase}</span>
+              </div>
+
+              <h3 class="font-display text-xl font-extrabold uppercase">{feat.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--ink-muted)]">{feat.summary}</p>
+
+              <ul class="space-y-2 border-t-2 border-[var(--border-color)] pt-3 text-xs font-semibold sm:text-sm">
+                {feat.highlights.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-[#10B981]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Living Roadmap */}
+  <section class="neo-section-divider mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+          LIVING PUBLIC ROADMAP
+        </span>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          Where Should I Bunk? Goes Next
+        </h2>
+      </div>
+      <a
+        href="/download"
+        class="neo-btn inline-flex items-center gap-2 bg-[#CCFF00] px-4 py-2.5 font-display text-xs font-extrabold uppercase text-black"
+      >
+        <Download className="h-4 w-4" />
+        <span>Get Latest Build</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {
+        LIVING_ROADMAP.map((stage) => (
+          <div class="neo-card flex flex-col justify-between p-5 space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-[var(--ink-muted)]">
+                  {stage.stage}
+                </span>
+                <span class={`neo-badge ${stage.badgeColor}`}>{stage.status}</span>
+              </div>
+              <h3 class="font-display text-lg font-extrabold uppercase leading-snug">
+                {stage.title}
+              </h3>
+              <ul class="space-y-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+                {stage.items.map((pt) => (
+                  <li class="flex items-start gap-1.5">
+                    <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3B82F6] dark:text-[#38BDF8]" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

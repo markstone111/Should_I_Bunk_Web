@@ -1,0 +1,58 @@
+---
+import { COMPETITOR_ROWS } from '@/data/homeData';
+import { Check, Minus, X } from 'lucide-react';
+---
+
+<div class="neo-card-lg overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b-[2.5px] border-[var(--border-color)] bg-[var(--bg-muted)] font-display uppercase tracking-wide">
+          <th class="p-4 font-extrabold">Capability</th>
+          <th class="border-l-[2.5px] border-[var(--border-color)] bg-[#CCFF00] p-4 font-extrabold text-black">
+            Should I Bunk? v2
+          </th>
+          <th class="border-l-[2.5px] border-[var(--border-color)] p-4 font-extrabold">
+            Play Store Trackers
+          </th>
+          <th class="border-l-[2.5px] border-[var(--border-color)] p-4 font-extrabold">
+            Spreadsheets / Notes
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          COMPETITOR_ROWS.map((row, idx) => (
+            <tr
+              class={
+                idx < COMPETITOR_ROWS.length - 1
+                  ? 'border-b-2 border-[var(--border-color)]'
+                  : ''
+              }
+            >
+              <td class="p-4 font-display font-bold">{row.feature}</td>
+              <td class="border-l-[2.5px] border-[var(--border-color)] bg-[#CCFF00]/20 p-4 font-semibold">
+                <span class="inline-flex items-start gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-[3] text-[#10B981]" />
+                  <span>{row.shouldIBunk}</span>
+                </span>
+              </td>
+              <td class="border-l-[2.5px] border-[var(--border-color)] p-4 text-[var(--ink-muted)]">
+                <span class="inline-flex items-start gap-2">
+                  <X className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5] text-[#FF5757]" />
+                  <span>{row.playStoreApps}</span>
+                </span>
+              </td>
+              <td class="border-l-[2.5px] border-[var(--border-color)] p-4 text-[var(--ink-muted)]">
+                <span class="inline-flex items-start gap-2">
+                  <Minus className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                  <span>{row.spreadsheets}</span>
+                </span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

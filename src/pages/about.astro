@@ -1,0 +1,197 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { ANTI_FEATURES, EVOLUTION_TIMELINE } from '@/data/pagesData';
+import { SITE_CONFIG } from '@/data/site';
+import { Ban, Code2, ExternalLink, HeartHandshake, ShieldCheck, Star } from 'lucide-react';
+---
+
+<BaseLayout
+  title="About & Anti-Features — Should I Bunk?"
+  description="The campus story behind Should I Bunk?, its evolution from v0.0.1 to v2.0, local-first foundations, what we refuse to build, and creator Nikunj Maheshwari."
+  path="/about"
+>
+  <PageBanner
+    indexLabel="03 // ABOUT & MANIFESTO"
+    badgeText="Student-First Ethos"
+    title="Built For Students Who Refuse To Lose Internals To Bad Math"
+    subtitle="Should I Bunk? started as a personal fix for 7:45 AM attendance guesswork—and grew into a transparent, offline-first open-source commander."
+    accentBg="bg-[#CCFF00]"
+  />
+
+  {/* Origin Story & Local-First Principles */}
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7 neo-card-lg p-6 sm:p-8 space-y-4">
+        <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-[#3B82F6] dark:text-[#38BDF8]">
+          WHY THIS EXISTS
+        </span>
+        <h2 class="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+          Reclaiming College Time Without Academic Risk
+        </h2>
+        <p class="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+          In university, strict 75% or 80% attendance mandates mean missing a single double-weight
+          lab at the wrong week can trigger exam debarment or internal mark penalties. Yet most
+          students either calculate ratios anxiously on paper or use ad-bloated Play Store trackers
+          that lose accuracy on cancelled classes and same-day labs.
+        </p>
+        <p class="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+          The goal of <strong>Should I Bunk?</strong> is simple: give students an instant,
+          provably safe answer—so when you skip a class to build projects, attend a hackathon, or
+          rest, you know the exact mathematical cost upfront.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 neo-card-lg bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5">
+        <div class="flex items-center gap-2">
+          <ShieldCheck className="h-5 w-5 text-[#10B981]" />
+          <span class="font-mono text-xs font-extrabold uppercase tracking-wider">
+            CORE FOUNDATIONS
+          </span>
+        </div>
+
+        <ul class="space-y-3 text-sm font-medium">
+          <li class="border-2 border-[var(--border-color)] bg-[var(--bg-canvas)] p-3">
+            <strong class="block font-display uppercase">Local-First Sovereignty</strong>
+            <span class="text-xs text-[var(--ink-muted)]">
+              Works inside zero-signal basement lecture halls with zero cloud accounts.
+            </span>
+          </li>
+          <li class="border-2 border-[var(--border-color)] bg-[var(--bg-canvas)] p-3">
+            <strong class="block font-display uppercase">Strict Tier-1 Determinism</strong>
+            <span class="text-xs text-[var(--ink-muted)]">
+              Pure discrete buffer equations override subjective contextual factors below target.
+            </span>
+          </li>
+          <li class="border-2 border-[var(--border-color)] bg-[var(--bg-canvas)] p-3">
+            <strong class="block font-display uppercase">Lightweight Engineering</strong>
+            <span class="text-xs text-[var(--ink-muted)]">
+              Sub-20 MB APK target and sub-120 KB widget layer so students never delete it for space.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* Version Evolution Timeline */}
+  <section class="neo-section-divider bg-[var(--bg-surface)] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+          EVOLUTION
+        </span>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          From Prototype To Commander
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          EVOLUTION_TIMELINE.map((item) => (
+            <div class="neo-card p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class={`neo-badge text-black ${item.accent}`}>{item.version}</span>
+                <span class="font-mono text-[10px] font-bold uppercase text-[var(--ink-muted)]">
+                  {item.era}
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-extrabold uppercase">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--ink-muted)]">{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* What We Refuse To Build */}
+  <section class="neo-section-divider mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10">
+      <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#FF5757]">
+        ANTI-FEATURES COMMITMENT
+      </span>
+      <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+        What We Refuse To Build
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {
+        ANTI_FEATURES.map((anti) => (
+          <div class="neo-card border-[#FF5757] p-6 space-y-2">
+            <div class="flex items-center gap-2 text-[#FF5757]">
+              <Ban className="h-5 w-5 shrink-0 stroke-[2.5]" />
+              <h3 class="font-display text-lg font-extrabold uppercase text-[var(--ink)]">
+                {anti.title}
+              </h3>
+            </div>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">{anti.reason}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Meet The Creator */}
+  <section class="mx-auto max-w-7xl px-4 pb-6 sm:px-6">
+    <div class="neo-card-lg bg-[#FACC15] p-6 text-black sm:p-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div class="space-y-3 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="border-2 border-black bg-white px-2.5 py-0.5 font-mono text-xs font-extrabold uppercase">
+              MEET THE CREATOR
+            </span>
+            <span class="border-2 border-black bg-[#CCFF00] px-2.5 py-0.5 font-mono text-xs font-extrabold">
+              {SITE_CONFIG.creator.handle}
+            </span>
+          </div>
+
+          <h2 class="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+            {SITE_CONFIG.creator.name}
+          </h2>
+          <p class="text-sm font-semibold leading-relaxed text-black/85">
+            Software builder focused on practical, high-craft open-source tools for students and
+            developers—including <strong>Should I Bunk?</strong> and{' '}
+            <strong>Pomniter</strong> (semantic screenshot visual memory engine).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={SITE_CONFIG.creator.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neo-btn inline-flex items-center gap-1.5 bg-white px-4 py-2.5 font-display text-xs font-extrabold uppercase text-black"
+          >
+            <ExternalLink className="h-4 w-4" />
+            <span>nikunjmaheshwari.in</span>
+          </a>
+          <a
+            href={SITE_CONFIG.creator.pomniterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neo-btn inline-flex items-center gap-1.5 bg-[#CCFF00] px-4 py-2.5 font-display text-xs font-extrabold uppercase text-black"
+          >
+            <Code2 className="h-4 w-4" />
+            <span>Pomniter</span>
+          </a>
+          <a
+            href={SITE_CONFIG.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neo-btn inline-flex items-center gap-1.5 bg-black px-4 py-2.5 font-display text-xs font-extrabold uppercase text-white"
+          >
+            <Star className="h-4 w-4 fill-[#FACC15] text-[#FACC15]" />
+            <span>GitHub Repo</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-6 flex items-center gap-1.5 border-t-2 border-black pt-4 font-mono text-xs font-bold">
+        <HeartHandshake className="h-4 w-4 shrink-0" />
+        <span>Want to shape v2.x? Check Good First Issues on our Open Source hub.</span>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

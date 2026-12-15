@@ -1,0 +1,191 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BunkSimulator from '@/components/home/BunkSimulator';
+import HowItWorksWalkthrough from '@/components/home/HowItWorksWalkthrough';
+import CompetitorMatrix from '@/components/home/CompetitorMatrix.astro';
+import FaqAccordion from '@/components/home/FaqAccordion';
+import { METRIC_PILLARS } from '@/data/homeData';
+import { SITE_CONFIG } from '@/data/site';
+import { ArrowRight, BookOpen, Download, ShieldCheck, Star } from 'lucide-react';
+---
+
+<BaseLayout title="Should I Bunk? — Open-Source College Attendance Commander" path="/">
+  {/* 1. Asymmetric Neo-Brutalist Hero + Live Bunk Simulator */}
+  <section class="border-b-[2.5px] border-[var(--border-color)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        {/* Left Value Prop */}
+        <div class="lg:col-span-6 space-y-6 lg:pt-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="neo-badge bg-[#CCFF00] text-black">Open Source • MIT</span>
+            <span class="neo-badge bg-[#FACC15] text-black">Zero Ads • &lt; 20 MB APK</span>
+            <span class="neo-badge bg-[var(--bg-muted)]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Offline-First
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl font-extrabold uppercase leading-[1.04] tracking-tight sm:text-5xl xl:text-6xl">
+            Stop Guessing Your 75%.{' '}
+            <span class="inline-block border-[2.5px] border-[var(--border-color)] bg-[#CCFF00] px-2 text-black shadow-[3px_3px_0px_0px_var(--shadow-color)]">
+              Command
+            </span>{' '}
+            Your Semester.
+          </h1>
+
+          <p class="max-w-xl text-base font-medium leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            <strong>Should I Bunk?</strong> is built to help college students eliminate debarment
+            anxiety, track multi-slot daily lectures &amp; 2x labs accurately, and log attendance in
+            one tap straight from an Android Home Screen Widget.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="/download"
+              class="neo-btn inline-flex items-center gap-2 bg-[#CCFF00] px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wide text-black"
+            >
+              <Download className="h-4 w-4 stroke-[2.5]" />
+              <span>Download Free APK</span>
+            </a>
+
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="neo-btn inline-flex items-center gap-2 bg-[var(--bg-canvas)] px-5 py-3 font-display text-sm font-extrabold uppercase tracking-wide"
+            >
+              <Star className="h-4 w-4 fill-[#FACC15] text-black dark:text-[#FACC15]" />
+              <span>Star on GitHub</span>
+            </a>
+
+            <a
+              href="/docs"
+              class="neo-btn inline-flex items-center gap-1.5 bg-[var(--bg-muted)] px-4 py-3 font-mono text-xs font-extrabold uppercase"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Docs</span>
+            </a>
+          </div>
+
+          {/* 4 Metric Pillars Strip */}
+          <div class="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
+            {
+              METRIC_PILLARS.map((item) => (
+                <div class="border-2 border-[var(--border-color)] bg-[var(--bg-canvas)] p-3 shadow-[3px_3px_0px_0px_var(--shadow-color)]">
+                  <span class={`inline-block border border-black px-1.5 py-0.5 font-mono text-xs font-extrabold text-black ${item.accent}`}>
+                    {item.value}
+                  </span>
+                  <p class="mt-1.5 font-display text-xs font-bold leading-tight">{item.label}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        {/* Right Interactive Bunk Simulator */}
+        <div class="lg:col-span-6">
+          <BunkSimulator client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. Novelty & Interactive Android Widget Walkthrough */}
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+          HOW IT WORKS // CORE NOVELTY
+        </span>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          Zero-Launch Commander Architecture
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm font-medium text-[var(--ink-muted)] sm:text-base">
+          Tap <strong>Attended</strong> or <strong>Bunked</strong> on the simulated Android Home
+          Screen Widget below to watch 1-to-1 slot tracking update without overwriting afternoon
+          labs.
+        </p>
+      </div>
+      <a
+        href="/features"
+        class="neo-btn inline-flex items-center gap-1.5 bg-[var(--bg-surface)] px-4 py-2 font-mono text-xs font-extrabold uppercase"
+      >
+        <span>Explore All Features</span>
+        <ArrowRight className="h-3.5 w-3.5" />
+      </a>
+    </div>
+
+    <HowItWorksWalkthrough client:visible />
+  </section>
+
+  {/* 3. Competitor Comparison Matrix */}
+  <section class="neo-section-divider bg-[var(--bg-surface)] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+          WHY STUDENTS SWITCH
+        </span>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          Should I Bunk? vs. Alternatives
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm font-medium text-[var(--ink-muted)] sm:text-base">
+          Built specifically to eliminate full-screen video ads, broken lab ratios, and paywalled
+          widgets common across Play Store trackers.
+        </p>
+      </div>
+
+      <CompetitorMatrix />
+    </div>
+  </section>
+
+  {/* 4. Interactive FAQs */}
+  <section class="neo-section-divider mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+          FREQUENTLY ASKED QUESTIONS
+        </span>
+        <h2 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          Everything Students &amp; Contributors Ask
+        </h2>
+      </div>
+      <a
+        href="/open-source"
+        class="neo-btn inline-flex items-center gap-1.5 bg-[#FACC15] px-4 py-2 font-mono text-xs font-extrabold uppercase text-black"
+      >
+        <span>Open-Source Community</span>
+        <ArrowRight className="h-3.5 w-3.5" />
+      </a>
+    </div>
+
+    <FaqAccordion client:visible />
+  </section>
+
+  {/* 5. Open-Source Closing Callout */}
+  <section class="mx-auto max-w-7xl px-4 pb-6 sm:px-6">
+    <div class="neo-card-lg flex flex-col items-start justify-between gap-6 bg-[#CCFF00] p-6 text-black sm:flex-row sm:items-center sm:p-8">
+      <div class="space-y-2 max-w-2xl">
+        <span class="border-2 border-black bg-white px-2 py-0.5 font-mono text-[11px] font-extrabold uppercase">
+          Built For Students, By Students
+        </span>
+        <h2 class="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+          Help Us Make Campus Attendance Stress-Free
+        </h2>
+        <p class="text-sm font-semibold text-black/85">
+          Test the Android APK, inspect the deterministic TypeScript math engine, or star the repo so
+          more students discover an ad-free alternative.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a
+          href="/open-source"
+          class="neo-btn inline-flex items-center gap-2 bg-white px-5 py-3 font-display text-sm font-extrabold uppercase text-black"
+        >
+          <Star className="h-4 w-4 fill-[#FACC15] text-black" />
+          <span>Contribute / Star</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

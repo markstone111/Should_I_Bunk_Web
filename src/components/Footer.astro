@@ -1,0 +1,122 @@
+---
+import { FOOTER_COLUMNS, SITE_CONFIG } from '@/data/site';
+import { Heart, ShieldCheck } from 'lucide-react';
+---
+
+<footer class="neo-section-divider mt-20 bg-[var(--bg-surface)]">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+      {/* Brand Manifesto Column */}
+      <div class="lg:col-span-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="/app-icon.png"
+            alt="Should I Bunk Logo"
+            class="h-10 w-10 border-2 border-[var(--border-color)] bg-white object-cover shadow-[3px_3px_0px_0px_var(--shadow-color)]"
+          />
+          <div>
+            <p class="font-display text-xl font-extrabold uppercase tracking-tight">
+              Should I Bunk?
+            </p>
+            <p class="font-mono text-xs text-[var(--ink-muted)]">
+              Open-Source Attendance Commander ({SITE_CONFIG.version})
+            </p>
+          </div>
+        </div>
+
+        <p class="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
+          Built to help university & college students protect their 75% criteria, eliminate attendance
+          anxiety, and spend their free hours on things that genuinely matter. Zero ads, zero lock-in,
+          100% deterministic math.
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="neo-badge bg-[#CCFF00] text-black">
+            MIT Open Source
+          </span>
+          <span class="neo-badge bg-[var(--bg-muted)]">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Offline-First
+          </span>
+          <a
+            href={SITE_CONFIG.creator.pomniterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neo-badge bg-[#FACC15] text-black hover:underline"
+          >
+            Sibling: Pomniter
+          </a>
+        </div>
+      </div>
+
+      {/* Navigation Columns */}
+      {
+        FOOTER_COLUMNS.map((col) => (
+          <div class="lg:col-span-2 space-y-3">
+            <h3 class="font-mono text-xs font-extrabold uppercase tracking-widest text-[var(--ink-muted)]">
+              {col.title}
+            </h3>
+            <ul class="space-y-2.5 text-sm font-semibold">
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={'external' in link && link.external ? '_blank' : undefined}
+                    rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}
+                    class="inline-block underline-offset-4 hover:underline"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    {/* Bottom Strip */}
+    <div
+      class="mt-12 flex flex-col items-start justify-between gap-4 border-t-2 border-[var(--border-color)] pt-6 text-xs font-mono text-[var(--ink-muted)] sm:flex-row sm:items-center"
+    >
+      <p class="flex flex-wrap items-center gap-1.5">
+        <span>Built with</span>
+        <Heart className="h-3.5 w-3.5 fill-[#FF5757] text-[#FF5757]" />
+        <span>by</span>
+        <a
+          href={SITE_CONFIG.creator.websiteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-[var(--ink)] underline underline-offset-4"
+        >
+          {SITE_CONFIG.creator.name}
+        </a>
+        <span>({SITE_CONFIG.creator.handle})</span>
+      </p>
+
+      <div class="flex items-center gap-4">
+        <a
+          href="/privacy"
+          class="hover:text-[var(--ink)] hover:underline underline-offset-4"
+        >
+          Privacy Policy
+        </a>
+        <a
+          href={SITE_CONFIG.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-bold text-[var(--ink)] hover:underline underline-offset-4"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="h-3.5 w-3.5 fill-current"
+          >
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+          <span>markstone111/Should_I_Bunk</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

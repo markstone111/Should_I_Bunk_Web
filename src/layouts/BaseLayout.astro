@@ -1,0 +1,80 @@
+---
+import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer.astro';
+import { SITE_CONFIG } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = 'Should I Bunk? — Open-Source College Attendance Commander',
+  description = SITE_CONFIG.tagline,
+  path = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(path, SITE_CONFIG.domain).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.creator.name} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${SITE_CONFIG.domain}/app-icon.png`} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Fonts: Neo-Brutalist Stack -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-flash theme boot script & Astro ViewTransitions sync -->
+    <script is:inline>
+      function applySavedTheme() {
+        try {
+          var saved = localStorage.getItem('sib_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var useDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', useDark);
+        } catch (e) {}
+      }
+      applySavedTheme();
+      document.addEventListener('astro:after-swap', applySavedTheme);
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Navbar client:load transition:persist initialPath={path} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  indexLabel: string;
+  badgeText: string;
+  title: string;
+  subtitle: string;
+  accentBg?: string;
+}
+
+const {
+  indexLabel,
+  badgeText,
+  title,
+  subtitle,
+  accentBg = 'bg-[#CCFF00]',
+} = Astro.props;
+---
+
+<section class="border-b-[2.5px] border-[var(--border-color)] bg-[var(--bg-surface)]">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="flex flex-wrap items-center gap-3 mb-5">
+      <span class="font-mono text-sm font-extrabold tracking-tight text-[#3B82F6] dark:text-[#38BDF8]">
+        {indexLabel}
+      </span>
+      <span class={`neo-badge text-black ${accentBg}`}>
+        {badgeText}
+      </span>
+    </div>
+    <h1 class="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl max-w-4xl">
+      {title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-base font-medium leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+      {subtitle}
+    </p>
+  </div>
+</section>

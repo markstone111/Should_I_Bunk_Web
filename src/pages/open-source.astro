@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+---
+
+<BaseLayout title="Open Source & Community — Should I Bunk?" path="/open-source">
+  <PageBanner
+    indexLabel="06 // OPEN SOURCE"
+    badgeText="MIT Community"
+    title="Star The Repo. Ship Features For Thousands Of Students."
+    subtitle="Live GitHub repository telemetry, contributor roles, Good First Issues, and why community ownership matters for student privacy."
+    accentBg="bg-[#CCFF00]"
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="neo-card p-6 sm:p-8">
+      <p class="font-mono text-sm font-bold uppercase text-[#3B82F6] dark:text-[#38BDF8]">
+        Shell Verified • Scheduled for Web Phase 5
+      </p>
+      <p class="mt-2 text-sm text-[var(--ink-muted)]">
+        Live GitHub API repo dashboard, contributor role pathways, and direct Star/Issue workflows will populate here.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import ReleaseDownloader from '@/components/download/ReleaseDownloader';
+import { RELEASE_CHANGELOG } from '@/data/pagesData';
+import { CheckCircle2, Smartphone } from 'lucide-react';
+
+const installSteps = [
+  {
+    num: '01',
+    title: 'Install Standalone APK',
+    detail:
+      'Download the verified .apk release above and allow installation from your browser or file manager on Android 8.0+.',
+  },
+  {
+    num: '02',
+    title: 'Set Mid-Semester Baseline',
+    detail:
+      'Adding mid-term? Enter your existing Classes Held & Attended once—the calculator calibrates your safe bunk buffer immediately.',
+  },
+  {
+    num: '03',
+    title: 'Pin Home Screen Widget',
+    detail:
+      'Open the left Menu drawer inside the app and tap "Add Home Screen Widget", or add Class Commander (4x2) from your launcher.',
+  },
+];
+---
+
+<BaseLayout
+  title="Download APK & Changelog — Should I Bunk?"
+  description="Download the latest open-source Android APK of Should I Bunk? with native Home Screen Widgets, scan-to-phone QR transfer, and transparent changelogs."
+  path="/download"
+>
+  <PageBanner
+    indexLabel="07 // RELEASES & APK"
+    badgeText="Open-Source Android Build"
+    title="Download Verified Releases & Track Every Version"
+    subtitle="Zero ads, zero trackers, compact binary footprint—compiled directly from public MIT-licensed TypeScript & Gradle sources."
+    accentBg="bg-[#10B981]"
+  />
+
+  {/* Dynamic GitHub Release Downloader + Offline QR */}
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <ReleaseDownloader client:load />
+  </section>
+
+  {/* 3-Step Quick Onboarding */}
+  <section class="neo-section-divider bg-[var(--bg-surface)] py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mb-8 flex items-center gap-2">
+        <Smartphone className="h-5 w-5 text-[#3B82F6] dark:text-[#38BDF8]" />
+        <h2 class="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+          3-Step Phone Setup
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {
+          installSteps.map((step) => (
+            <div class="neo-card bg-[var(--bg-canvas)] p-5 space-y-2.5">
+              <span class="inline-block border-2 border-[var(--border-color)] bg-[#CCFF00] px-2.5 py-0.5 font-mono text-xs font-extrabold text-black">
+                STEP {step.num}
+              </span>
+              <h3 class="font-display text-lg font-extrabold uppercase">{step.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--ink-muted)]">{step.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Visual Changelog */}
+  <section id="changelog" class="neo-section-divider mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <div class="mb-8">
+      <span class="font-mono text-xs font-extrabold uppercase tracking-widest text-[#3B82F6] dark:text-[#38BDF8]">
+        PROJECT PULSE
+      </span>
+      <h2 class="mt-1 font-display text-2xl font-extrabold uppercase sm:text-3xl">
+        Version Changelog
+      </h2>
+    </div>
+
+    <div class="space-y-5">
+      {
+        RELEASE_CHANGELOG.map((rel) => (
+          <div class="neo-card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--border-color)] pb-3">
+              <div>
+                <h3 class="font-display text-xl font-extrabold uppercase">{rel.version}</h3>
+                <p class="font-mono text-xs text-[var(--ink-muted)]">{rel.date}</p>
+              </div>
+              <span class="neo-badge bg-[#FACC15] text-black">{rel.tag}</span>
+            </div>
+
+            <ul class="space-y-2 text-sm">
+              {rel.highlights.map((hl) => (
+                <li class="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+                  <span>{hl}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

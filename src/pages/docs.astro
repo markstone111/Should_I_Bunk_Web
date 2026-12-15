@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+---
+
+<BaseLayout title="Documentation — Should I Bunk?" path="/docs">
+  <PageBanner
+    indexLabel="04 // DOCUMENTATION HUB"
+    badgeText="Users & Contributors"
+    title="Guides For Students & Open-Source Engineers"
+    subtitle="Step-by-step setup for tracking 75% criteria, pinning home screen widgets, verifying deterministic equations, and contributing pull requests."
+    accentBg="bg-[#38BDF8]"
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="neo-card p-6 sm:p-8">
+      <p class="font-mono text-sm font-bold uppercase text-[#3B82F6] dark:text-[#38BDF8]">
+        Shell Verified • Scheduled for Web Phase 4
+      </p>
+      <p class="mt-2 text-sm text-[var(--ink-muted)]">
+        Dual-track documentation for New Students (`/docs#users`) and Open-Source Contributors (`/docs#contributors`) will populate here.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
