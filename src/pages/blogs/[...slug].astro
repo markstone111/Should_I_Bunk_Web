@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { ArrowLeft, Calendar, Clock, Sparkles, User } from 'lucide-react';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blogs');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Should I Bunk? Blog`}
+  description={entry.data.description}
+  path={`/blogs/${entry.id}`}
+>
+  {/* Article Header */}
+  <section class="border-b-[2.5px] border-[var(--border-color)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <a
+        href="/blogs"
+        class="neo-btn mb-6 inline-flex items-center gap-1.5 bg-[var(--bg-canvas)] px-3 py-1.5 font-mono text-xs font-extrabold uppercase"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>Back to All Blogs</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="neo-badge bg-[#FACC15] text-black">{entry.data.category}</span>
+        <span class="neo-badge bg-[#CCFF00] text-black">
+          <Sparkles className="h-3.5 w-3.5" />
+          Interactive: {entry.data.interactiveWidget}
+        </span>
+      </div>
+
+      <h1 class="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-5xl">
+        {entry.data.title}
+      </h1>
+      <p class="mt-4 text-base font-medium leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+        {entry.data.description}
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-5 border-t-2 border-[var(--border-color)] pt-4 font-mono text-xs font-bold text-[var(--ink-muted)]">
+        <span class="inline-flex items-center gap-1.5">
+          <User className="h-3.5 w-3.5 text-[var(--ink)]" />
+          {SITE_CONFIG.creator.name}
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <Calendar className="h-3.5 w-3.5 text-[var(--ink)]" />
+          {entry.data.publishedAt}
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <Clock className="h-3.5 w-3.5 text-[var(--ink)]" />
+          {entry.data.readTime}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  {/* MDX Article Body */}
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div class="neo-card-lg bg-[var(--bg-surface)] p-6 sm:p-10 neo-prose">
+      <Content />
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href="/blogs"
+        class="neo-btn inline-flex items-center gap-1.5 bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs font-extrabold uppercase"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>All Articles</span>
+      </a>
+
+      <a
+        href="/open-source"
+        class="neo-btn inline-flex items-center gap-2 bg-[#CCFF00] px-5 py-2.5 font-display text-xs font-extrabold uppercase text-black"
+      >
+        <span>Explore Open Source Repo</span>
+      </a>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+title: "Building a < 120 KB Interactive Android Home Screen Widget with Zero Battery Drain"
+description: "Inside Phase 4: compiling JSX to native Android RemoteViews, headless <50ms tap execution, and keeping APK bloat under 20 MB."
+publishedAt: "2026-12-01"
+category: "Engineering"
+readTime: "6 min read"
+badge: "Architecture"
+interactiveWidget: "<50ms Event Trace"
+---
+import WidgetPipelineTrace from '@/components/blogs/WidgetPipelineTrace';
+
+Students abandon attendance apps because unlocking a phone, booting React Native, scrolling to a subject, and tapping a button after every lecture adds too much friction.
+
+Our answer in **Phase 4** was putting **Attended** and **Bunked** directly onto your Android home screen—while honoring two strict engineering constraints:
+1. **Zero binary bloat** (added `< 120 KB` via `react-native-android-widget`).
+2. **Zero continuous background polling** (no battery drain).
+
+## Step-Through The Sub-50ms Headless Pipeline
+
+Click through the 4 stages below to see how tapping a button on **Class Commander (4x2)** reconciles `AsyncStorage` without launching the main app UI:
+
+<WidgetPipelineTrace client:load />
+
+## Dual-Way Synchronization
+
+- **App -> Widget (`AppContext.tsx`)**: Whenever you edit timetable slots or mark inside the app, `WidgetSyncService.syncWidgetData()` computes the active/ongoing slot and pushes `requestWidgetUpdate` to both `ClassCommander` and `QuickGlance`.
+- **Widget -> App (`widget-task-handler.tsx`)**: Tapping a widget button writes straight to `AsyncStorage` (`shouldIBunkData`), recalculates integer safe bunks (`+3 SAFE BUNKS`), and re-draws the native widget immediately. Next time the app opens, `AppContext` hydrates the updated record seamlessly.

@@ -1,25 +1,38 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
+import BlogFilterGrid, { type BlogSummary } from '@/components/blogs/BlogFilterGrid';
+
+const rawPosts = await getCollection('blogs');
+const posts: BlogSummary[] = rawPosts
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
+  .map((entry) => ({
+    slug: entry.id,
+    title: entry.data.title,
+    description: entry.data.description,
+    publishedAt: entry.data.publishedAt,
+    category: entry.data.category,
+    readTime: entry.data.readTime,
+    badge: entry.data.badge,
+    interactiveWidget: entry.data.interactiveWidget,
+  }));
 ---
 
-<BaseLayout title="Engineering & Campus Blogs — Should I Bunk?" path="/blogs">
+<BaseLayout
+  title="Engineering & Campus Blogs — Should I Bunk?"
+  description="Interactive essays on college attendance math, Android Home Screen Widget architecture, multi-slot React Native bug postmortems, and deterministic guardrails."
+  path="/blogs"
+>
   <PageBanner
     indexLabel="05 // ENGINEERING BLOGS"
-    badgeText="Interactive MDX Articles"
+    badgeText="4 Interactive Labs"
     title="Deep Dives Into Campus Math, React Native & Widgets"
-    subtitle="Explore technical breakdowns with live browser simulations explaining the 75% recovery trap, multi-slot binding, and sub-120 KB Android widgets."
+    subtitle="Every article embeds an interactive browser simulator so you can test the math, bug postmortem, or widget trace hands-on."
     accentBg="bg-[#FACC15]"
   />
 
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-    <div class="neo-card p-6 sm:p-8">
-      <p class="font-mono text-sm font-bold uppercase text-[#3B82F6] dark:text-[#38BDF8]">
-        Shell Verified • Scheduled for Web Phase 4
-      </p>
-      <p class="mt-2 text-sm text-[var(--ink-muted)]">
-        Filterable MDX engineering essays with interactive embedded React labs will populate here.
-      </p>
-    </div>
+    <BlogFilterGrid client:load posts={posts} />
   </section>
 </BaseLayout>

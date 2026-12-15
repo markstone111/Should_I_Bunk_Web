@@ -121,4 +121,92 @@
   .neo-section-divider {
     border-top: 2.5px solid var(--border-color);
   }
+
+  .neo-prose {
+    line-height: 1.78;
+    font-size: 1.02rem;
+  }
+
+  .neo-prose h2 {
+    margin-top: 2.25rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.4rem;
+  }
+
+  .neo-prose h3 {
+    margin-top: 1.65rem;
+    margin-bottom: 0.65rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .neo-prose p {
+    margin-bottom: 1.15rem;
+    color: var(--ink-muted);
+  }
+
+  .neo-prose strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .neo-prose ul,
+  .neo-prose ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.4rem;
+    color: var(--ink-muted);
+  }
+
+  .neo-prose ul {
+    list-style-type: square;
+  }
+
+  .neo-prose ol {
+    list-style-type: decimal;
+  }
+
+  .neo-prose li {
+    margin-bottom: 0.45rem;
+  }
+
+  .neo-prose code:not(pre code) {
+    background-color: var(--bg-muted);
+    border: 1.5px solid var(--border-color);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .neo-prose pre {
+    margin: 1.4rem 0;
+    padding: 1rem 1.25rem;
+    border: 2.5px solid var(--border-color);
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+
+  .neo-prose blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 5px solid var(--accent-blue);
+    border-top: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+    background-color: var(--bg-muted);
+    font-weight: 600;
+  }
+
+  .neo-prose blockquote p {
+    margin-bottom: 0;
+    color: var(--ink);
+  }
 }

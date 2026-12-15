@@ -1,0 +1,34 @@
+---
+title: "The 75% Trap: Why Bunking 1 Class Costs You 3 Recoveries"
+description: "Why university attendance recovery is non-linear near 75%, how 2x labs multiply the damage, and the exact discrete inequality behind Should I Bunk?."
+publishedAt: "2026-11-28"
+category: "Math & Strategy"
+readTime: "4 min read"
+badge: "Mathematics"
+interactiveWidget: "Recovery Penalty Simulator"
+---
+import RecoveryTrapLab from '@/components/blogs/RecoveryTrapLab';
+
+Every engineering student has felt this surprise: you sit comfortably at **75.0%**, skip **one single lecture** to sleep or prep for a hackathon, and suddenly it takes **three straight classes** just to see `75%` again.
+
+## Why It Feels Unfair (The Discrete Inequality)
+
+When your target threshold is $T = 0.75$:
+- Attending a class adds `1` to both attended ($A$) and held ($N$), giving marginal net gain $+0.25$ relative to $0.75N$.
+- Bunking a class adds `1` *only* to total held ($N$), creating a deficit of $-0.75$ relative to target.
+
+Therefore, every single skipped `1x` lecture requires exactly:
+
+```text
+C = ceil((0.75 * N - A) / (1 - 0.75)) = 3 consecutive attendances per skipped hour
+```
+
+And if that skipped slot happens to be a **2-hour practical lab (`weight = 2`)**, one afternoon miss adds `2` to the denominator—costing you **6 consecutive attendances** to erase!
+
+## Try It Live Below
+
+Start right at `15 / 20` (**75.0%**) and click **Bunk 1x Lecture** or **Bunk 2x Lab** below to watch the recovery ladder jump in real time.
+
+<RecoveryTrapLab client:load />
+
+> **Key Takeaway:** Building buffer early in the first 3 weeks of the semester (when $N$ is small) protects your entire mid-semester exam window cleanly.

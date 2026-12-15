@@ -1,0 +1,27 @@
+---
+title: "Zero-Failure Decisions: Why Naive Machine Learning Fails Students"
+description: "Lessons from v1.0 Logistic Regression: why probabilistic models must always sit behind a deterministic mathematical guardrail."
+publishedAt: "2026-12-02"
+category: "Math & Strategy"
+readTime: "4 min read"
+badge: "System Design"
+interactiveWidget: "ML vs Tier-1 Guardrail"
+---
+import HybridGateComparison from '@/components/blogs/HybridGateComparison';
+
+In **v1.0**, *Should I Bunk?* relied on a Python Flask + Scikit-Learn Logistic Regression API (`backend/bunk_api.py`). It looked clever—until we realized the fatal flaw of purely probabilistic advice in academic compliance:
+
+> **A statistical classifier doesn't care about university debarment cutoffs.** If you sit at `72%` with a lenient professor and no upcoming test, naive features might output a high "chill score" and tell you skipping is probably okay—causing real exam ineligibility.
+
+## The Two-Tier Hybrid Solution (v2)
+
+Inside `mobile-app/utils/predictionEngine.ts`, we inverted the responsibility cleanly:
+
+1. **Tier 1 (Unconditional Deterministic Gatekeeper)**: Runs `calculateSafeBunks()` and tests whether skipping this specific session (`1x` lecture or `2x` lab) leaves projected attendance `>= target`. If **no**, it immediately returns `CRITICAL_DEFICIT` or `DO_NOT_BUNK` (`safetyScore = 0`). Contextual perks cannot override math.
+2. **Tier 2 (Contextual Risk Matrix)**: Runs **only after** Tier 1 proves mathematical safety—weighting `biometric` vs `roll_call`, professor strictness, syllabus importance, and test proximity within 7 days.
+
+## Compare Edge Cases Live
+
+Click scenarios below to inspect how Naive v1 vs Guarded v2 respond:
+
+<HybridGateComparison client:load />

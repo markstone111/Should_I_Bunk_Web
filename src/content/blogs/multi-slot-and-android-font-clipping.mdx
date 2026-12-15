@@ -1,0 +1,34 @@
+---
+title: "Multi-Slot Bugs & Android OEM Font Clipping: Real Mobile Engineering Lessons"
+description: "How we fixed same-day class collisions using 1-to-1 timetableSlotId binding and solved Android OEM text clipping across custom fonts."
+publishedAt: "2026-11-30"
+category: "Engineering"
+readTime: "5 min read"
+badge: "Bug Postmortem"
+interactiveWidget: "Slot Binding Diff"
+---
+import SlotCollisionDemo from '@/components/blogs/SlotCollisionDemo';
+
+During manual device testing on **Should I Bunk? v2**, two subtle mobile bugs surfaced that separate prototype trackers from dependable student tools.
+
+## Bug #1: Same-Day Class Overwrites
+
+Suppose you have **Software Engineering (SE)** twice on Monday: a `09:00` morning lecture (`1x`) and a `14:00` afternoon lab (`2x`).
+
+An early conditional check compared `(r.timeSlot === slot.startTime || r.slotIndex === slot.dayOfWeek)`. Because every Monday session of SE shared `slot.dayOfWeek`, marking the morning lecture **Present** matched and overwrote the afternoon lab record!
+
+### The Fix: Strict 1-to-1 `timetableSlotId` Linking
+
+In `mobile-app/types/attendance.ts`, we introduced `timetableSlotId?: string` directly onto `AttendanceRecord` and updated both `AppContext.tsx` and headless `WidgetSyncService.ts` to match strictly by exact `slot.id`. Toggle between the old and new behavior below:
+
+<SlotCollisionDemo client:load />
+
+## Bug #2: Android Text Clipping on OEM Devices
+
+On OxygenOS, ColorOS, and MIUI devices, custom font scaling combined with tight row flex containers clipped labels like `Target: 75%` into `Target: 7...` and `Safe Bunks` into `Safe`.
+
+Instead of guessing padding hacks, we fixed every flex row structurally:
+- Gave left snapshot strings `flex: 1`, `marginRight: 8`, and `numberOfLines={1}` so right-side pills (`flexShrink: 0`) never crush them off-card.
+- Gave subject badge columns explicit `minWidth: 105` clearance.
+
+> **Verification:** Every multi-slot binding invariant is now guarded automatically by `widgetSyncService.test.ts` inside Jest.
