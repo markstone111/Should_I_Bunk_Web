@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft, BookOpen, Home } from 'lucide-react';
+---
+
+<BaseLayout
+  title="404 Page Not Found — Should I Bunk?"
+  description="This page does not exist on shouldibunk.nikunjmaheshwari.in."
+  path="/404"
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 text-center">
+    <div class="neo-card-lg bg-[var(--bg-surface)] p-8 sm:p-12 space-y-6">
+      <span class="neo-badge bg-[#FF5757] text-white">ERROR 404 // ROUTE DEFICIT</span>
+
+      <h1 class="font-display text-4xl font-extrabold uppercase tracking-tight sm:text-6xl">
+        Class Cancelled?
+      </h1>
+
+      <p class="mx-auto max-w-lg text-sm font-medium leading-relaxed text-[var(--ink-muted)] sm:text-base">
+        The route you requested isn't on our timetable. Head back to the Home Bunk Simulator or
+        browse our Documentation Hub.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="/"
+          class="neo-btn inline-flex items-center gap-2 bg-[#CCFF00] px-5 py-3 font-display text-sm font-extrabold uppercase text-black"
+        >
+          <Home className="h-4 w-4" />
+          <span>Back to Home</span>
+        </a>
+        <a
+          href="/docs"
+          class="neo-btn inline-flex items-center gap-2 bg-[var(--bg-canvas)] px-5 py-3 font-display text-sm font-extrabold uppercase"
+        >
+          <BookOpen className="h-4 w-4" />
+          <span>Open Docs</span>
+        </a>
+        <button
+          type="button"
+          onclick="history.back()"
+          class="neo-btn inline-flex items-center gap-2 bg-[var(--bg-muted)] px-4 py-3 font-mono text-xs font-extrabold uppercase"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Go Back</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

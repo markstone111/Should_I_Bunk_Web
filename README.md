@@ -6,7 +6,7 @@ Official showcase, interactive documentation, engineering blog, and release hub 
 - **Framework:** Astro 5 + React 19 Islands + MDX
 - **Styling:** Tailwind CSS v4 (Neo-Brutalist Dual-Theme Design System)
 - **Icons:** Lucide React
-- **Hosting:** Cloudflare Pages (`https://shouldibunk.nikunjmaheshwari.in`)
+- **Hosting:** Vercel (`https://shouldibunk.nikunjmaheshwari.in`)
 
 ## Local Development
 ```bash
